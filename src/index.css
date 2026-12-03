@@ -1,0 +1,227 @@
+@import "tailwindcss";
+
+/* ==========================================================================
+   EDITORIAL DESIGN SYSTEM TOKENS (awesome-design-skills/editorial)
+   Harmonized with Italian architectural showroom warmth (Castelli DNA)
+   Strict 8pt baseline grid & WCAG 2.2 AA contrast
+   ========================================================================== */
+
+:root {
+  /* Core Editorial Palette (DESIGN.md) */
+  --color-primary: #111111;
+  --color-secondary: #f1f1f1;
+  --color-surface: #ffffff;
+  --color-text: #111827;
+  --color-neutral: #ffffff;
+  --color-success: #16a34a;
+  --color-warning: #d97706;
+  --color-danger: #dc2626;
+
+  /* Architectural Showroom Sub-tokens */
+  --color-canvas: #f8f7f4;
+  --color-stone: #ebe7e4;
+  --color-stone-border: #e2dfd9;
+  --color-hairline: #e5e3de;
+  --color-muted: #57534e;
+  --color-ink-soft: #374151;
+  --color-footer-bg: #1c1b1a;
+  --color-footer-surface: #252422;
+  --color-footer-border: rgba(255, 255, 255, 0.14);
+  --color-accent-warm: #8c6d4f;
+
+  /* Typography Families (editorial/DESIGN.md + clean UI sans) */
+  --font-display: 'Gelasio', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif;
+  --font-mono: 'Ubuntu Mono', ui-monospace, SFMono-Regular, monospace;
+
+  /* 8pt Baseline Spacing Scale */
+  --space-1: 0.5rem;   /* 8px */
+  --space-2: 1rem;     /* 16px */
+  --space-3: 1.5rem;   /* 24px */
+  --space-4: 2rem;     /* 32px */
+  --space-6: 3rem;     /* 48px */
+  --space-8: 4rem;     /* 64px */
+  --space-12: 6rem;    /* 96px */
+  --space-16: 8rem;    /* 128px */
+
+  /* Radii (Sharp architectural 0px primary; 4px/8px micro controls) */
+  --radius-none: 0px;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+
+  /* Motion */
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    background-color: var(--color-canvas);
+    color: var(--color-text);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--color-canvas);
+    color: var(--color-text);
+    font-size: 1rem;
+    line-height: 1.65;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    letter-spacing: -0.015em;
+    color: var(--color-primary);
+  }
+
+  /* WCAG 2.2 AA Keyboard-first Focus Ring */
+  :focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 3px;
+  }
+
+  .focus-light:focus-visible {
+    outline: 2px solid #ffffff;
+    outline-offset: 3px;
+  }
+}
+
+/* Typography Utilities */
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-label {
+  font-family: var(--font-mono);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+/* Castelli Signature Vertical Editorial Text */
+.vertical-editorial-text {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+}
+
+/* Subtle Ken Burns Hero Motion */
+@keyframes kenBurnsSlow {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.06);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.animate-ken-burns {
+  animation: kenBurnsSlow 22s ease-in-out infinite;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeInUp 0.55s var(--ease-editorial) both;
+}
+
+/* Architectural Editorial Button System (Sharp 0px geometry, 44px+ touch target) */
+.btn-editorial {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.625rem;
+  min-height: 48px;
+  padding: 0.75rem 2rem;
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  border-radius: 0;
+  transition: background-color 240ms var(--ease-editorial),
+    color 240ms var(--ease-editorial),
+    border-color 240ms var(--ease-editorial),
+    transform 240ms var(--ease-editorial);
+  cursor: pointer;
+}
+
+.btn-editorial-outline {
+  border: 1.5px solid var(--color-primary);
+  background-color: transparent;
+  color: var(--color-primary);
+}
+
+.btn-editorial-outline:hover {
+  background-color: var(--color-primary);
+  color: var(--color-surface);
+}
+
+.btn-editorial-solid {
+  border: 1.5px solid var(--color-primary);
+  background-color: var(--color-primary);
+  color: var(--color-surface);
+}
+
+.btn-editorial-solid:hover {
+  background-color: #2b2927;
+  border-color: #2b2927;
+}
+
+.btn-editorial-light {
+  border: 1.5px solid rgba(255, 255, 255, 0.85);
+  background-color: transparent;
+  color: #ffffff;
+}
+
+.btn-editorial-light:hover {
+  background-color: #ffffff;
+  color: var(--color-primary);
+}
+
+/* Architectural Card Hover Vignette (Castelli signature refined) */
+.card-vignette {
+  background: linear-gradient(
+    180deg,
+    rgba(17, 17, 17, 0.08) 0%,
+    rgba(17, 17, 17, 0.12) 45%,
+    rgba(17, 17, 17, 0.72) 100%
+  );
+  transition: opacity 350ms var(--ease-editorial);
+}
+
+/* Castelli Brand Matrix Crosshair Cells */
+.brand-cell {
+  position: relative;
+}
+
+/* Respect Reduced Motion (WCAG 2.2 AA) */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-ken-burns,
+  .animate-fade-in {
+    animation: none !important;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+  }
+}
