@@ -3,6 +3,7 @@ import { Link, useSearchParams } from 'react-router-dom';
 import { CheckCircle2, Instagram, Facebook, Mail, MapPin, Navigation, Phone } from 'lucide-react';
 import { Layout } from '../components/Layout';
 import { PageHeader } from '../components/PageHeader';
+import { ConsentGoogleMap } from '../components/ConsentGoogleMap';
 import { SITE_INFO } from '../data/site';
 
 export function ContattiPage() {
@@ -13,7 +14,9 @@ export function ContattiPage() {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [phone, setPhone] = useState('');
-  const [ambiente, setAmbiente] = useState(presetAmbiente || (presetProdotto ? 'Outlet Showroom' : 'Progetto casa completa'));
+  const [ambiente, setAmbiente] = useState(
+    presetAmbiente || (presetProdotto ? 'Outlet Showroom' : 'Progetto casa completa'),
+  );
   const [date, setDate] = useState('');
   const [timeSlot, setTimeSlot] = useState('Mattina (09:30 – 13:00)');
   const [message, setMessage] = useState(
@@ -22,21 +25,49 @@ export function ContattiPage() {
       : '',
   );
   const [privacyAccepted, setPrivacyAccepted] = useState(false);
+  const [marketingAccepted, setMarketingAccepted] = useState(false);
   const [error, setError] = useState('');
+  const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
 
-  const handleSubmit = (e: FormEvent) => {
+  const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
     if (!name.trim() || !email.trim() || !phone.trim()) {
       setError('Compila nome, email e numero di telefono per permetterci di ricontattarti.');
       return;
     }
     if (!privacyAccepted) {
-      setError('Accetta l’informativa sulla privacy per inviare la richiesta.');
+      setError('Conferma di aver preso visione della Privacy Policy per inviare la richiesta.');
       return;
     }
     setError('');
-    setSubmitted(true);
+    setSubmitting(true);
+
+    // Best-effort submission to Netlify Forms in production (gracefully succeeds locally too)
+    try {
+      const payload = new URLSearchParams({
+        'form-name': 'contatti',
+        name,
+        email,
+        phone,
+        ambiente,
+        date,
+        timeSlot,
+        message,
+        privacyAccepted: 'si',
+        marketingAccepted: marketingAccepted ? 'si' : 'no',
+      });
+      await fetch('/', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: payload.toString(),
+      });
+    } catch {
+      // Static/local fallback handled silently
+    } finally {
+      setSubmitting(false);
+      setSubmitted(true);
+    }
   };
 
   return (
@@ -137,7 +168,7 @@ export function ContattiPage() {
             </div>
           </div>
 
-          {/* Right 7 Cols: Castelli-Inspired Appointment Booking Form */}
+          {/* Right 7 Cols: Castelli-Inspired Appointment Booking Form with Full GDPR Consents */}
           <div className="border border-[var(--color-hairline)] bg-[var(--color-canvas)] p-7 sm:p-10 lg:col-span-7">
             <p className="font-mono-label text-[11px] text-[var(--color-accent-warm)]">
               PRENOTA UN APPUNTAMENTO
@@ -195,7 +226,22 @@ export function ContattiPage() {
                 </div>
               </div>
             ) : (
-              <form onSubmit={handleSubmit} noValidate className="mt-8 space-y-5">
+              <form
+                name="contatti"
+                method="POST"
+                data-netlify="true"
+                data-netlify-honeypot="bot-field"
+                onSubmit={handleSubmit}
+                noValidate
+                className="mt-8 space-y-5"
+              >
+                <input type="hidden" name="form-name" value="contatti" />
+                <p className="hidden">
+                  <label>
+                    Non compilare questo campo: <input name="bot-field" />
+                  </label>
+                </p>
+
                 {error && (
                   <div
                     role="alert"
@@ -215,6 +261,7 @@ export function ContattiPage() {
                     </label>
                     <input
                       id="contact-name"
+                      name="name"
                       type="text"
                       required
                       value={name}
@@ -233,6 +280,7 @@ export function ContattiPage() {
                     </label>
                     <input
                       id="contact-phone"
+                      name="phone"
                       type="tel"
                       required
                       value={phone}
@@ -253,6 +301,7 @@ export function ContattiPage() {
                     </label>
                     <input
                       id="contact-email"
+                      name="email"
                       type="email"
                       required
                       value={email}
@@ -271,6 +320,7 @@ export function ContattiPage() {
                     </label>
                     <select
                       id="contact-ambiente"
+                      name="ambiente"
                       value={ambiente}
                       onChange={(e) => setAmbiente(e.target.value)}
                       className="min-h-[48px] w-full border border-[var(--color-stone-border)] bg-white px-4 text-sm text-[var(--color-primary)] focus:border-[var(--color-primary)] focus:outline-none"
@@ -297,6 +347,7 @@ export function ContattiPage() {
                     </label>
                     <input
                       id="contact-date"
+                      name="date"
                       type="date"
                       value={date}
                       onChange={(e) => setDate(e.target.value)}
@@ -313,6 +364,7 @@ export function ContattiPage() {
                     </label>
                     <select
                       id="contact-slot"
+                      name="timeSlot"
                       value={timeSlot}
                       onChange={(e) => setTimeSlot(e.target.value)}
                       className="min-h-[48px] w-full border border-[var(--color-stone-border)] bg-white px-4 text-sm text-[var(--color-primary)] focus:border-[var(--color-primary)] focus:outline-none"
@@ -333,6 +385,7 @@ export function ContattiPage() {
                   </label>
                   <textarea
                     id="contact-message"
+                    name="message"
                     rows={4}
                     value={message}
                     onChange={(e) => setMessage(e.target.value)}
@@ -341,40 +394,75 @@ export function ContattiPage() {
                   />
                 </div>
 
-                <label className="flex cursor-pointer items-start gap-3 text-xs leading-relaxed text-[var(--color-muted)]">
-                  <input
-                    type="checkbox"
-                    checked={privacyAccepted}
-                    onChange={(e) => setPrivacyAccepted(e.target.checked)}
-                    className="mt-0.5 h-4 w-4 accent-[var(--color-primary)]"
-                  />
-                  <span>
-                    Ho letto e accetto la{' '}
-                    <Link to="/privacy" className="underline hover:text-[var(--color-primary)]">
-                      Privacy Policy
-                    </Link>{' '}
-                    per il trattamento dei dati necessari a rispondere alla mia richiesta.
-                  </span>
-                </label>
+                {/* Granular GDPR Consents (Art. 7 & Art. 13 Reg. UE 2016/679) */}
+                <div className="space-y-3 border-t border-[var(--color-hairline)] pt-4">
+                  <label className="flex cursor-pointer items-start gap-3 text-xs leading-relaxed text-[var(--color-ink-soft)]">
+                    <input
+                      type="checkbox"
+                      name="privacyAccepted"
+                      checked={privacyAccepted}
+                      onChange={(e) => setPrivacyAccepted(e.target.checked)}
+                      className="mt-0.5 h-4 w-4 shrink-0 accent-[var(--color-primary)]"
+                    />
+                    <span>
+                      <strong>* Obbligatorio:</strong> Dichiaro di aver preso visione della{' '}
+                      <Link
+                        to="/privacy-policy"
+                        className="font-medium text-[var(--color-primary)] underline hover:text-[var(--color-accent-warm)]"
+                      >
+                        Privacy Policy
+                      </Link>{' '}
+                      e della{' '}
+                      <Link
+                        to="/cookie-policy"
+                        className="font-medium text-[var(--color-primary)] underline hover:text-[var(--color-accent-warm)]"
+                      >
+                        Cookie Policy
+                      </Link>{' '}
+                      per il trattamento dei dati necessari a evadere la mia richiesta (art. 6,
+                      par. 1, lett. b GDPR).
+                    </span>
+                  </label>
 
-                <button type="submit" className="btn-editorial btn-editorial-solid w-full sm:w-auto">
-                  Invia richiesta di appuntamento
+                  <label className="flex cursor-pointer items-start gap-3 text-xs leading-relaxed text-[var(--color-muted)]">
+                    <input
+                      type="checkbox"
+                      name="marketingAccepted"
+                      checked={marketingAccepted}
+                      onChange={(e) => setMarketingAccepted(e.target.checked)}
+                      className="mt-0.5 h-4 w-4 shrink-0 accent-[var(--color-primary)]"
+                    />
+                    <span>
+                      <strong>Facoltativo:</strong> Acconsento a ricevere occasionali comunicazioni
+                      su nuove collezioni Made in Italy e occasioni Outlet di {SITE_INFO.name}{' '}
+                      (consenso libero e revocabile in ogni momento ai sensi dell&rsquo;art. 7 GDPR).
+                    </span>
+                  </label>
+                </div>
+
+                <button
+                  type="submit"
+                  disabled={submitting}
+                  className="btn-editorial btn-editorial-solid w-full disabled:opacity-60 sm:w-auto"
+                >
+                  {submitting ? 'Invio in corso...' : 'Invia richiesta di appuntamento'}
                 </button>
+
+                <p className="text-[11px] leading-relaxed text-[var(--color-muted)]">
+                  Informativa breve (art. 13 GDPR): Titolare {SITE_INFO.legalEntity} ({SITE_INFO.name}
+                  ), {SITE_INFO.legalAddress}. I dati saranno trattati esclusivamente per gestire la
+                  tua richiesta e conservati per un massimo di 24 mesi. Diritti artt. 15–22 GDPR
+                  esercitabili via email a {SITE_INFO.email}.
+                </p>
               </form>
             )}
           </div>
         </div>
       </section>
 
-      {/* Full-Width Map Embed */}
+      {/* GDPR Preventive-Blocked Full-Width Map */}
       <section aria-label="Mappa sede showroom" className="border-t border-[var(--color-hairline)]">
-        <iframe
-          title="Mappa showroom De Gregorio Spaces"
-          src={SITE_INFO.mapsEmbedUrl}
-          className="h-[420px] w-full border-0"
-          loading="lazy"
-          referrerPolicy="no-referrer-when-downgrade"
-        />
+        <ConsentGoogleMap title="Mappa showroom De Gregorio Spaces" heightClass="min-h-[420px]" />
       </section>
     </Layout>
   );

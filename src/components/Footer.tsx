@@ -1,11 +1,13 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowUp, Instagram, Facebook, MapPin, Phone, Mail } from 'lucide-react';
+import { useCookieConsent } from '../context/CookieConsentContext';
 import { AMBIENTI } from '../data/ambienti';
 import { SITE_INFO } from '../data/site';
 
 export function Footer() {
   const [showTop, setShowTop] = useState(false);
+  const { openPreferences } = useCookieConsent();
 
   useEffect(() => {
     const onScroll = () => setShowTop(window.scrollY > 420);
@@ -157,9 +159,19 @@ export function Footer() {
             {SITE_INFO.legalAddress}
           </p>
           <div className="flex flex-wrap items-center gap-5">
-            <Link to="/privacy" className="focus-light transition-colors hover:text-white">
-              Privacy &amp; Cookie Policy
+            <Link to="/privacy-policy" className="focus-light transition-colors hover:text-white">
+              Privacy Policy
             </Link>
+            <Link to="/cookie-policy" className="focus-light transition-colors hover:text-white">
+              Cookie Policy
+            </Link>
+            <button
+              type="button"
+              onClick={openPreferences}
+              className="focus-light cursor-pointer underline-offset-2 transition-colors hover:text-white hover:underline"
+            >
+              Gestisci Cookie
+            </button>
             <Link to="/contatti" className="focus-light transition-colors hover:text-white">
               Prenota Appuntamento
             </Link>

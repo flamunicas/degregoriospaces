@@ -3,6 +3,7 @@ import { ArrowRight, Car, MapPin, Navigation } from 'lucide-react';
 import { Layout } from '../components/Layout';
 import { PageHeader } from '../components/PageHeader';
 import { ProjectCtaSection } from '../components/ProjectCtaSection';
+import { ConsentGoogleMap } from '../components/ConsentGoogleMap';
 import { DIRECTIONS, SITE_INFO } from '../data/site';
 
 export function ShowroomPage() {
@@ -171,15 +172,10 @@ export function ShowroomPage() {
           </div>
 
           <div className="lg:col-span-6">
-            <div className="h-full min-h-[420px] border border-[var(--color-hairline)] bg-[var(--color-stone)]">
-              <iframe
-                title="Mappa showroom De Gregorio Spaces — Via Casilina 40, Mignano Monte Lungo"
-                src={SITE_INFO.mapsEmbedUrl}
-                className="h-full min-h-[420px] w-full border-0"
-                loading="lazy"
-                referrerPolicy="no-referrer-when-downgrade"
-              />
-            </div>
+            <ConsentGoogleMap
+              title="Mappa showroom De Gregorio Spaces — Via Casilina 40, Mignano Monte Lungo"
+              heightClass="min-h-[420px] h-full"
+            />
           </div>
         </div>
       </section>
