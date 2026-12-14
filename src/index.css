@@ -30,8 +30,8 @@
   --color-accent-warm: #8c6d4f;
 
   /* Typography Families (editorial/DESIGN.md + clean UI sans) */
-  --font-display: 'Gelasio', Georgia, 'Times New Roman', serif;
-  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif;
+  --font-display: 'Avenir Next', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif;
+  --font-sans: 'Avenir Next', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif;
   --font-mono: 'Ubuntu Mono', ui-monospace, SFMono-Regular, monospace;
 
   /* 8pt Baseline Spacing Scale */
@@ -94,6 +94,13 @@
 /* Typography Utilities */
 .font-display {
   font-family: var(--font-display);
+}
+
+.font-payoff {
+  font-family: var(--font-sans);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.25em;
 }
 
 .font-mono-label {

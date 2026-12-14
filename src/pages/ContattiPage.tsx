@@ -1,6 +1,6 @@
 import { useState, type FormEvent } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
-import { CheckCircle2, Instagram, Facebook, Mail, MapPin, Navigation, Phone } from 'lucide-react';
+import { CheckCircle2, Instagram, Facebook, Mail, MapPin, MessageCircle, Navigation, Phone } from 'lucide-react';
 import { Layout } from '../components/Layout';
 import { PageHeader } from '../components/PageHeader';
 import { ConsentGoogleMap } from '../components/ConsentGoogleMap';
@@ -43,31 +43,42 @@ export function ContattiPage() {
     setError('');
     setSubmitting(true);
 
-    // Best-effort submission to Netlify Forms in production (gracefully succeeds locally too)
     try {
-      const payload = new URLSearchParams({
-        'form-name': 'contatti',
-        name,
-        email,
-        phone,
-        ambiente,
-        date,
-        timeSlot,
-        message,
-        privacyAccepted: 'si',
-        marketingAccepted: marketingAccepted ? 'si' : 'no',
-      });
-      await fetch('/', {
+      const accessKey = import.meta.env.VITE_WEB3FORMS_ACCESS_KEY || 'YOUR_WEB3FORMS_ACCESS_KEY';
+      const response = await fetch('https://api.web3forms.com/submit', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-        body: payload.toString(),
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify({
+          access_key: accessKey,
+          subject: `Nuova richiesta appuntamento da ${name}`,
+          from_name: 'De Gregorio Spaces',
+          name,
+          email,
+          phone,
+          ambiente,
+          date: date || 'Non specificata',
+          timeSlot,
+          message: message || 'Nessun messaggio aggiuntivo',
+          privacyAccepted: 'Sì',
+          marketingAccepted: marketingAccepted ? 'Sì' : 'No',
+        }),
       });
+      const result = await response.json();
+      if (!result.success) {
+        setError('Si è verificato un errore durante l’invio. Riprova o contattaci su WhatsApp.');
+        setSubmitting(false);
+        return;
+      }
     } catch {
-      // Static/local fallback handled silently
-    } finally {
+      setError('Errore di connessione. Riprova o contattaci telefonicamente.');
       setSubmitting(false);
-      setSubmitted(true);
+      return;
     }
+    setSubmitting(false);
+    setSubmitted(true);
   };
 
   return (
@@ -145,7 +156,7 @@ export function ContattiPage() {
               <p className="font-mono-label mb-4 text-[11px] text-[var(--color-muted)]">
                 SEGUICI SUI SOCIAL
               </p>
-              <div className="flex items-center gap-3">
+              <div className="flex flex-wrap items-center gap-3">
                 <a
                   href={SITE_INFO.instagram}
                   target="_blank"
@@ -163,6 +174,15 @@ export function ContattiPage() {
                 >
                   <Facebook className="h-4 w-4" />
                   <span>Facebook</span>
+                </a>
+                <a
+                  href="https://wa.me/390823905078"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-[44px] items-center gap-2 border border-[var(--color-stone-border)] px-4 text-xs font-semibold uppercase tracking-[0.12em] text-[var(--color-primary)] transition-colors hover:border-[var(--color-primary)]"
+                >
+                  <MessageCircle className="h-4 w-4" />
+                  <span>WhatsApp</span>
                 </a>
               </div>
             </div>
