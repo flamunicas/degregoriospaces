@@ -21,7 +21,7 @@ const OPTIONAL_CATEGORIES: CategoryDescriptor[] = [
     title: 'Contenuti esterni e Mappe interattive',
     badge: 'Terze parti',
     description:
-      'Consente il caricamento delle mappe interattive di Google Maps nelle pagine Showroom e Contatti per visualizzare il percorso verso Via Casilina, 40.',
+      'Consente il caricamento delle mappe interattive di Google Maps nelle pagine Showroom e Contatti per visualizzare il percorso verso Via Casilina 40, Mignano Montelungo CE 81049.',
     providers: 'Google Ireland Limited / Google LLC',
   },
   {

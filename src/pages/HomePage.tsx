@@ -128,7 +128,7 @@ export function HomePage() {
                 Da oltre cinquant&rsquo;anni accompagniamo famiglie e professionisti nella creazione
                 del loro spazio abitativo ideale. Il nostro showroom di oltre{' '}
                 <strong className="font-semibold text-[var(--color-primary)]">1.400 mq</strong> a
-                Mignano Monte Lungo — a pochi minuti da Cassino, Venafro, Caserta, Isernia e
+                Via Casilina 40, Mignano Montelungo CE 81049 — a pochi minuti da Cassino, Venafro, Caserta, Isernia e
                 Frosinone — espone le migliori collezioni Made in Italy per toccare con mano
                 materiali, finiture e comfort.
               </p>

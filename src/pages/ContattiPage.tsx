@@ -87,7 +87,7 @@ export function ContattiPage() {
         breadcrumbs={[{ label: 'Home', to: '/' }, { label: 'Contatti' }]}
         eyebrow="SHOWROOM & APPUNTAMENTI"
         title="Vuoi progettare la tua casa?"
-        description="Vieni a trovarci nel nostro showroom a Mignano Monte Lungo oppure prenota una consulenza dedicata: ti accompagneremo dal primo confronto alle scelte finali."
+        description="Vieni a trovarci nel nostro showroom in Via Casilina 40, Mignano Montelungo CE 81049 oppure prenota una consulenza dedicata: ti accompagneremo dal primo confronto alle scelte finali."
       />
 
       {/* Castelli /contatti 2-Column Architectural Split */}
@@ -470,7 +470,7 @@ export function ContattiPage() {
 
                 <p className="text-[11px] leading-relaxed text-[var(--color-muted)]">
                   Informativa breve (art. 13 GDPR): Titolare {SITE_INFO.legalEntity} ({SITE_INFO.name}
-                  ), {SITE_INFO.legalAddress}. I dati saranno trattati esclusivamente per gestire la
+                  ), {SITE_INFO.address}. I dati saranno trattati esclusivamente per gestire la
                   tua richiesta e conservati per un massimo di 24 mesi. Diritti artt. 15–22 GDPR
                   esercitabili via email a {SITE_INFO.email}.
                 </p>

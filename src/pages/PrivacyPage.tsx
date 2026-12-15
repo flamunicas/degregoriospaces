@@ -55,8 +55,7 @@ export function PrivacyPage() {
               <p className="font-semibold text-[var(--color-primary)]">
                 {SITE_INFO.legalEntity} — {SITE_INFO.name}
               </p>
-              <p className="mt-1">Sede legale: {SITE_INFO.legalAddress}</p>
-              <p>Showroom e sede operativa: {SITE_INFO.address}</p>
+              <p className="mt-1">Sede e showroom: {SITE_INFO.address}</p>
               <p>
                 Telefono:{' '}
                 <a href={SITE_INFO.phoneHref} className="underline">

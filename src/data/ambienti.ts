@@ -53,7 +53,7 @@ export const AMBIENTI: AmbienteData[] = [
       { src: '/images/ambienti/cucine-1.jpg', alt: 'Cucina moderna con isola De Gregorio Spaces' },
       { src: '/images/ambienti/cucine-2.jpg', alt: 'Dettaglio finiture e colonne cucina Made in Italy' },
       { src: '/images/ambienti/cucine-moderne.jpg', alt: 'Cucina minimalista con piano lavoro tecnico' },
-      { src: '/images/showroom/showroom-2.jpg', alt: 'Esposizione cucine nello showroom di Mignano Monte Lungo' },
+      { src: '/images/showroom/showroom-2.jpg', alt: 'Esposizione cucine nello showroom di Mignano Montelungo' },
     ],
     brands: ['Stosa Cucine', 'IMAB Concept', 'Electrolux', 'Elica', 'Laminam'],
     solutionHeading: 'Configurazioni e tipologie',
@@ -309,7 +309,7 @@ export const AMBIENTI: AmbienteData[] = [
     ],
     ctaTitle: 'Trova il divano perfetto per il tuo salotto',
     ctaDescription:
-      'Vieni a provare sedute, schienali e tessuti direttamente nel nostro showroom di Mignano Monte Lungo.',
+      'Vieni a provare sedute, schienali e tessuti direttamente nel nostro showroom in Via Casilina 40, Mignano Montelungo CE 81049.',
     outletCategory: 'Divani & Poltrone',
   },
   {

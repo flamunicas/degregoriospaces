@@ -12,7 +12,7 @@ interface ProjectCtaSectionProps {
 export function ProjectCtaSection({
   eyebrow = 'CONSULENZA SU MISURA IN SHOWROOM',
   title = 'Hai anche tu un progetto da realizzare?',
-  description = 'Vieni a trovarci a Mignano Monte Lungo o prenota una consulenza personalizzata: ti accompagniamo dalla planimetria e dai render 3D fino al montaggio chiavi in mano.',
+  description = 'Vieni a trovarci in Via Casilina 40, Mignano Montelungo CE 81049 o prenota una consulenza personalizzata: ti accompagniamo dalla planimetria e dai render 3D fino al montaggio chiavi in mano.',
   ctaLabel = 'Prenota un appuntamento',
 }: ProjectCtaSectionProps) {
   return (

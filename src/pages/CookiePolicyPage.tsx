@@ -181,7 +181,7 @@ export function CookiePolicyPage() {
                     <td className="p-3.5">Google Ireland Ltd. (terza parte)</td>
                     <td className="p-3.5">Contenuti esterni (bloccato fino a consenso)</td>
                     <td className="p-3.5">
-                      Visualizzazione mappa interattiva dello showroom in Via Casilina, 40 e
+                      Visualizzazione mappa interattiva dello showroom in Via Casilina 40, Mignano Montelungo CE 81049 e
                       preferenze di visualizzazione di Google Maps
                     </td>
                     <td className="p-3.5">Sessione – 6 mesi (secondo policy Google)</td>

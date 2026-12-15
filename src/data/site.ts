@@ -2,11 +2,11 @@ export const SITE_INFO = {
   name: 'De Gregorio Spaces',
   legalEntity: 'Tarquinio De Gregorio',
   tagline: 'Spazi che parlano di te',
-  heroEyebrow: 'Mignano Monte Lungo (CE) · Oltre 50 anni di esperienza',
-  address: 'Via Casilina, 40 · 81049 Mignano Monte Lungo (CE)',
-  addressStreet: 'Via Casilina, 40',
-  addressCity: '81049 Mignano Monte Lungo (CE), Italia',
-  legalAddress: 'Via Napoli, 143 · 81044 Galluccio (CE), Italia',
+  heroEyebrow: 'Via Casilina 40, Mignano Montelungo CE 81049 · Oltre 50 anni di esperienza',
+  address: 'Via Casilina 40, Mignano Montelungo CE 81049',
+  addressStreet: 'Via Casilina 40',
+  addressCity: 'Mignano Montelungo CE 81049',
+  legalAddress: 'Via Casilina 40, Mignano Montelungo CE 81049',
   phoneDisplay: '0823 905 078',
   phoneHref: 'tel:+390823905078',
   email: 'info@degregoriospaces.it',
@@ -17,9 +17,9 @@ export const SITE_INFO = {
   instagram: 'https://www.instagram.com/degregoriospaces/',
   facebook: 'https://www.facebook.com/degregoriospaces',
   mapsEmbedUrl:
-    'https://maps.google.com/maps?q=Via%20Casilina%2C%2040%2C%2081049%20Mignano%20Monte%20Lungo%20CE&t=m&z=13&output=embed&iwloc=near',
+    'https://maps.google.com/maps?q=Via%20Casilina%2040%2C%20Mignano%20Montelungo%20CE%2081049&t=m&z=13&output=embed&iwloc=near',
   mapsDirectionsUrl:
-    'https://www.google.com/maps/search/?api=1&query=Via+Casilina+40+81049+Mignano+Monte+Lungo+CE',
+    'https://www.google.com/maps/search/?api=1&query=Via+Casilina+40%2C+Mignano+Montelungo+CE+81049',
   hoursNote: 'Lun – Sab · Riceviamo in showroom anche su appuntamento dedicato',
   parkingNote: 'Ampio parcheggio privato gratuito riservato ai clienti',
 };
@@ -40,8 +40,8 @@ export const HERO_SLIDES: HeroSlide[] = [
     id: 'living',
     title: 'Spazi che parlano di te',
     subtitle:
-      'Showroom di oltre 1.400 mq a Mignano Monte Lungo. Tre generazioni dedicate all’arredamento Made in Italy e alla progettazione 3D su misura.',
-    verticalCaption: 'VIA CASILINA 40 · MIGNANO MONTE LUNGO · 1.400 MQ',
+      'Showroom di oltre 1.400 mq a Mignano Montelungo. Tre generazioni dedicate all’arredamento Made in Italy e alla progettazione 3D su misura.',
+    verticalCaption: 'VIA CASILINA 40 · MIGNANO MONTELUNGO CE 81049 · 1.400 MQ',
     ctaLabel: 'Scopri lo showroom',
     ctaHref: '/showroom',
     image: '/images/home/hero-living.jpg',
@@ -177,17 +177,17 @@ export const DIRECTIONS = [
   {
     city: 'Caserta',
     time: '35 – 45 min',
-    route: 'Autostrada A1 uscita Caianello, poi SS6 direzione Mignano Monte Lungo',
+    route: 'Autostrada A1 uscita Caianello, poi SS6 direzione Mignano Montelungo',
   },
   {
     city: 'Frosinone',
     time: '45 – 60 min',
-    route: 'Autostrada A1 uscita San Vittore, poi SS6 direzione Mignano Monte Lungo',
+    route: 'Autostrada A1 uscita San Vittore, poi SS6 direzione Mignano Montelungo',
   },
   {
     city: 'Napoli',
     time: '65 – 70 min',
-    route: 'Autostrada A1 uscita Caianello, poi SS6 direzione Mignano Monte Lungo',
+    route: 'Autostrada A1 uscita Caianello, poi SS6 direzione Mignano Montelungo',
   },
 ];
 
@@ -205,7 +205,7 @@ export const FAQS: FaqItem[] = [
   {
     question: 'Dove si trova lo showroom e quanto è grande?',
     answer:
-      'Il nostro showroom di oltre 1.400 mq si trova in Via Casilina 40 a Mignano Monte Lungo (CE), con ampio parcheggio gratuito. È facilmente raggiungibile da Cassino (15–20 min), Venafro (15 min), Caserta (35–45 min) e Frosinone (45–60 min).',
+      'Il nostro showroom di oltre 1.400 mq si trova in Via Casilina 40, Mignano Montelungo CE 81049, con ampio parcheggio gratuito. È facilmente raggiungibile da Cassino (15–20 min), Venafro (15 min), Caserta (35–45 min) e Frosinone (45–60 min).',
   },
   {
     question: 'Offrite il servizio di progettazione 3D?',

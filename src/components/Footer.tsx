@@ -36,7 +36,7 @@ export function Footer() {
               {SITE_INFO.tagline}
             </p>
             <p className="mt-3 max-w-sm text-sm leading-relaxed text-white/70">
-              Showroom di arredamento Made in Italy di oltre 1.400 mq a Mignano Monte Lungo. Tre
+              Showroom di arredamento Made in Italy di oltre 1.400 mq in Via Casilina 40, Mignano Montelungo CE 81049. Tre
               generazioni dedicate a cucine, living, divani, zona notte e progettazione 3D su misura.
             </p>
 
@@ -155,8 +155,8 @@ export function Footer() {
         {/* Bottom Legal Bar */}
         <div className="mt-14 flex flex-col items-start justify-between gap-4 border-t border-white/12 pt-8 text-xs text-white/55 sm:flex-row sm:items-center sm:pr-16">
           <p>
-            © {new Date().getFullYear()} {SITE_INFO.name} ({SITE_INFO.legalEntity}) · Sede legale:{' '}
-            {SITE_INFO.legalAddress}
+            © {new Date().getFullYear()} {SITE_INFO.name} ({SITE_INFO.legalEntity}) ·{' '}
+            {SITE_INFO.address}
           </p>
           <div className="flex flex-wrap items-center gap-5">
             <Link to="/privacy-policy" className="focus-light transition-colors hover:text-white">

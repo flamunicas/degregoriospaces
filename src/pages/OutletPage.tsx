@@ -42,7 +42,7 @@ export function OutletPage() {
         breadcrumbs={[{ label: 'Home', to: '/' }, { label: 'Outlet' }]}
         eyebrow="PRONTA CONSEGNA DA SHOWROOM"
         title="Occasioni e offerte arredamento"
-        description="Cucine con isola, divani sartoriali, camere da letto in legno massello, camerette e tavoli di design esposti nel nostro showroom di Mignano Monte Lungo con sconti fino al 55%."
+        description="Cucine con isola, divani sartoriali, camere da letto in legno massello, camerette e tavoli di design esposti nel nostro showroom in Via Casilina 40, Mignano Montelungo CE 81049 con sconti fino al 55%."
       />
 
       {/* Modernized Architectural Filter & Sort Bar */}
@@ -184,7 +184,7 @@ export function OutletPage() {
       <ProjectCtaSection
         eyebrow="PEZZI UNICI DA ESPOSIZIONE"
         title="Vuoi visionare dal vivo una proposta Outlet?"
-        description="Ogni composizione Outlet è un pezzo unico esposto nel nostro showroom di Mignano Monte Lungo. Contattaci per verificare la disponibilità immediata e adattare il montaggio ai tuoi spazi."
+        description="Ogni composizione Outlet è un pezzo unico esposto nel nostro showroom in Via Casilina 40, Mignano Montelungo CE 81049. Contattaci per verificare la disponibilità immediata e adattare il montaggio ai tuoi spazi."
       />
     </Layout>
   );

@@ -11,7 +11,7 @@ export function ShowroomPage() {
     <Layout>
       <PageHeader
         breadcrumbs={[{ label: 'Home', to: '/' }, { label: 'Showroom' }]}
-        eyebrow="MIGNANO MONTE LUNGO (CE) · VIA CASILINA, 40"
+        eyebrow="VIA CASILINA 40 · MIGNANO MONTELUNGO CE 81049"
         title="Scopri il nostro spazio espositivo di oltre 1.400 mq"
         description="Il luogo in cui le tue idee di casa prendono forma: tocca con mano materiali, prova sedute e cucine e lasciati guidare da tre generazioni di esperienza nel Made in Italy."
       />
@@ -173,7 +173,7 @@ export function ShowroomPage() {
 
           <div className="lg:col-span-6">
             <ConsentGoogleMap
-              title="Mappa showroom De Gregorio Spaces — Via Casilina 40, Mignano Monte Lungo"
+              title="Mappa showroom De Gregorio Spaces — Via Casilina 40, Mignano Montelungo CE 81049"
               heightClass="min-h-[420px] h-full"
             />
           </div>

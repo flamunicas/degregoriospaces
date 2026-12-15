@@ -19,7 +19,7 @@ export function FaqAccordion() {
             </h2>
             <p className="mt-4 text-base leading-relaxed text-[var(--color-muted)]">
               Risposte chiare su progettazione 3D, finanziamenti, tempi di consegna, montaggio e
-              visita nel nostro showroom di Mignano Monte Lungo.
+              visita nel nostro showroom di Mignano Montelungo.
             </p>
           </div>
 

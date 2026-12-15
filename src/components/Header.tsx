@@ -334,12 +334,12 @@ export function Header({ transparentOverHero = false }: HeaderProps) {
               >
                 <img
                   src="/images/showroom/showroom-1.jpg"
-                  alt="Showroom De Gregorio Spaces Mignano Monte Lungo"
+                  alt="Showroom De Gregorio Spaces — Via Casilina 40, Mignano Montelungo CE 81049"
                   className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                 />
                 <div className="card-vignette absolute inset-0" />
                 <div className="absolute inset-x-4 bottom-4 text-white">
-                  <p className="font-mono-label text-[10px] text-white/80">Mignano Monte Lungo</p>
+                  <p className="font-mono-label text-[10px] text-white/80">Mignano Montelungo</p>
                   <p className="font-display text-lg">Showroom 1.400 mq →</p>
                 </div>
               </Link>
